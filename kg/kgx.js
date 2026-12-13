@@ -407,7 +407,11 @@ function mountExport(root){
   root.querySelector('.zip').onclick=function(){download(makeZip(buildPackage(scope)),'kg_'+META.number+'_'+scope+'.zip');};
   info();
 }
-function init(){addCss(); var a=$id('kg-mount'),b=$id('export-mount'); if(a)mountIndex(a); if(b)mountExport(b);
+/* 슬라이드형 페이지(고정 #viewport + body 스크롤 잠금)에서는 색인 구역에 닿을 수 없고, 그래프 상자(position:relative)만
+   고정 화면 위로 떠 보인다. 그런 페이지에서는 두 구역을 숨긴다. 데이터 블록(#kg-raw 등)은 그대로 남는다. */
+function slideDeck(){var v=$id('viewport'); if(!v)return false; try{return getComputedStyle(v).position==='fixed'&&getComputedStyle(document.body).overflowY==='hidden';}catch(e){return false;}}
+function init(){addCss(); if(slideDeck())[].forEach.call(document.querySelectorAll('.kgx-sec'),function(s){s.hidden=true; s.style.display='none';});
+  var a=$id('kg-mount'),b=$id('export-mount'); if(a)mountIndex(a); if(b)mountExport(b);
   if(window.Cast&&Cast.fill)Cast.fill();
   setTimeout(function(){var im=b&&b.querySelector('.say img[data-who]'); if(im&&!im.getAttribute('src'))im.remove();},0);}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init); else init();
