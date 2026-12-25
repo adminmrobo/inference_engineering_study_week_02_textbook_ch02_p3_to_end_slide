@@ -46,7 +46,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <meta property="og:type" content="website">
 <meta property="og:title" content="Найди узкое место · доклад 3-й недели Inference-клуба">
 <meta property="og:description" content="Где ломается фабрика ИИ — слайды по «Inference Engineering», глава 2, разделы 2.3–2.5 (46 слайдов основной части + 17 приложения)">
-<meta property="og:url" content="https://adminmrobo.github.io/inference_engineering_study_week_02_textbook_ch02_p3_to_end_slide/">
+<meta property="og:url" content="https://adminmrobo.github.io/inference_engineering_study_week_02_textbook_ch02_p3_to_end_slide/index.ru.html">
 <meta property="og:image" content="https://adminmrobo.github.io/inference_engineering_study_week_02_textbook_ch02_p3_to_end_slide/images/og_s03.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -178,7 +178,8 @@ img.flip{transform:scaleX(-1)}
 <!-- /lab-kg:head -->
 
 
-<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+
+<style id="kot-css">h1 .kot{display:block;font-size:.5em;font-weight:500;letter-spacing:0;opacity:.75;margin-top:.25em}</style><link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
 <style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
 <body>
 <div id="viewport"><div id="stage">
@@ -188,7 +189,7 @@ img.flip{transform:scaleX(-1)}
   <div class="kicker">Инференс-инжиниринг · 3-я неделя <span class="sec">«Inference Engineering» 2, разделы 2.3–2.5</span></div>
   <div class="row" style="align-items:center">
     <div class="col w2">
-      <h1>Найдите узкое место</h1>
+      <h1>Find the Bottleneck <span class="kot">(병목을 찾아라)</span></h1>
       <p class="lead">Где останавливается ИИ-завод — баланс скорости, качества и стоимости</p>
       <p class="small muted" style="margin-top:22px">Докладчик: Ан Сансун (генеральный директор M-Robo)<br>Оригинал: Philip Kiely, «Inference Engineering» (Baseten Books, 2026)</p>
       <p class="tiny" style="margin-top:14px">← → листать · N заметки докладчика · T оглавление · G словарь · F полный экран</p><p class="kitlinks" style="margin-top:12px"><span class="tiny" style="margin-right:6px">Материалы</span><a style="display:inline-block;margin:4px 6px 0 0;padding:4px 12px;border-radius:999px;border:1px solid var(--rule);background:var(--panel2);color:var(--text);text-decoration:none;font-size:15px" href="https://adminmrobo.github.io/inference_engineering_study_week_02_textbook_ch02_p3_to_end/" target="_blank" rel="noopener">Разбор для чтения</a><a style="display:inline-block;margin:4px 6px 0 0;padding:4px 12px;border-radius:999px;border:1px solid var(--rule);background:var(--panel2);color:var(--text);text-decoration:none;font-size:15px" href="easy_guide.html" target="_blank" rel="noopener">Простой гид</a><a style="display:inline-block;margin:4px 6px 0 0;padding:4px 12px;border-radius:999px;border:1px solid var(--rule);background:var(--panel2);color:var(--text);text-decoration:none;font-size:15px" href="gpu_dance_simulator.html" target="_blank" rel="noopener">Симулятор GPU «танцуй»</a></p>
@@ -258,7 +259,7 @@ img.flip{transform:scaleX(-1)}
 
 <section class="slide" data-title="대시보드 A · 병목" data-sec="도입" data-mod="facA" data-terms="bottle,thru" data-note="핵심 메시지: 라인 전체 속도는 가장 느린 칸이 정한다. 그 칸을 고치면 병목이 다음 칸으로 옮겨간다. 공장과 AI가 똑같이 움직입니다. 슬라이더를 천천히 올려 병목이 이동하는 순간을 보여 주세요.">
   <div class="kicker">Введение <span class="sec">Дашборд A · узкое место</span></div>
-  <h2>Скорость всей линии определяет самый медленный участок</h2>
+  <h2>전체 속도는 가장 느린 공정이 정한다</h2>
   <div class="fig" style="flex:none"><canvas id="faC" width="1150" height="320"></canvas></div>
   <div class="ctrl"><label>Вложение в самый медленный участок (во сколько раз)</label><input type="range" id="faK" min="1" max="15" value="1" step="0.5"><span class="val" id="faKV"></span><span class="small" id="faMsg"></span></div>
   <div class="kpis" style="--n:4;margin-top:8px" id="faKp"></div>
@@ -395,7 +396,7 @@ img.flip{transform:scaleX(-1)}
 
 <section class="slide" data-title="순전파란? 라인을 한 바퀴" data-sec="2.3" data-mod="fwd" data-terms="fwd,layer,sampler" data-note="순전파 = 입력을 모델의 첫 층부터 마지막 층까지 한 번 통과시켜 결과를 얻는 계산(층마다 행렬곱·어텐션). 층 하나하나가 잡음을 지우는 게 아님: 층들이 함께 '잡음 지도'(입력과 같은 크기의 숫자판, 어디에 잡음이 얼마나)를 예측. 실제로 덜어내는 건 모델 밖의 샘플러가 하는 간단한 빼기: 밑그림 − 일부 × 잡음 지도 → 조금 깨끗해진 밑그림 → 다음 단계 입력. 분류 모델이 아님: 분류는 답 하나(칭찬/불만)를 고르지만, 디노이저는 칸마다 숫자를 맞히는 예측(회귀). 학습: 진짜 그림에 잡음을 섞고, 섞은 잡음을 맞히게 해 차이를 줄임. 손실함수는 -log 확률(분류의 교차 엔트로피)이 아니라 칸마다 (예측 잡음 − 실제 잡음)²의 평균(MSE). 값이 연속이라 '가짓수'가 없음. 가짓수가 있는 분류는 글 공장: 다음 토큰을 어휘(수만~십수만 개) 중에서 고르고 -log 확률로 학습. 글 공장은 한 바퀴 = 다음 토큰 하나(이건 어휘 중 하나를 고르는 분류에 가까움). 실제로는 단계마다 두 바퀴 → 다음 장.">
   <div class="kicker">2.3 <span class="sec">термины · прямой проход</span></div>
-  <h2>Прямой проход = один круг по линии, на выходе «карта шума»</h2>
+  <h2>Forward pass(순전파) = 라인 한 바퀴, 나오는 것은 "잡음 지도"</h2>
   <div class="fig" style="flex:none"><canvas id="fpC" width="1150" height="190"></canvas><div class="figcap">Модель — это линия, где цепочка машин (процессов). Слои вместе предсказывают карту шума, а вычитание происходит вне модели <span class="chip toy">иллюстрация</span></div></div>
   <div class="ctrl" style="margin-top:6px"><button class="bt primary" id="fwPlay">▶ Перезапустить</button></div>
   <div class="row" style="flex:none;margin-top:8px;gap:14px">
@@ -407,7 +408,7 @@ img.flip{transform:scaleX(-1)}
 
 <section class="slide" data-title="디노이저는 어떻게 배우나" data-sec="2.3 · 용어 풀기" data-mod="train" data-terms="loss,mse,ce" data-note="학습 방법: 진짜 그림을 잠재 공간으로 접고, 내가 뽑은 잡음을 섞어 학습 입력을 만든다. 모델은 섞인 잡음을 칸마다 숫자로 예측. 정답 = 내가 섞은 잡음(그래서 원래 색이 무엇이든 상관없음). 손실 = 칸마다 (예측−정답)²의 평균(MSE). 분류(−log 확률, 교차 엔트로피)가 아님: 값이 연속이라 가짓수가 없음. 비교: LLM은 다음 토큰을 어휘(수만~십수만 개) 중에서 고르는 분류라 −log 확률. 옛 PixelCNN은 픽셀 색 0–255를 고르는 256가지 분류. ▶로 학습을 돌리면 예측이 정답에 가까워지고 손실 곡선이 내려감.">
   <div class="kicker">2.3 <span class="sec">термины · обучение и потери</span></div>
-  <h2>Как учится диффузор: эталон — «смешанный шум»</h2>
+  <h2>Denoiser(디노이저)는 어떻게 배우나: 정답은 "섞은 잡음"</h2>
   <div class="row">
     <div class="col" style="gap:10px">
       <table class="tb" style="font-size:14.5px"><thead><tr><th>Модель</th><th>Что предсказывает</th><th>Число вариантов</th><th>Потери</th></tr></thead><tbody>
@@ -442,7 +443,7 @@ img.flip{transform:scaleX(-1)}
 
 <section class="slide" data-title="채점을 손으로: 칸 4개 손실 계산" data-sec="2.3 · 용어 풀기" data-mod="msehand" data-terms="mse,loss" data-note="칸 4개로 MSE를 손으로 계산. 정답 잡음 [+0.6, −0.4, +0.2, −0.8]. 차이 = 예측 − 정답, 차이² = 벌점, 평균 = 손실. 왜 제곱? ① 플러스·마이너스로 빗나간 것이 서로 지워지지 않게(그냥 더하면 다 틀려도 0이 될 수 있음: '엉터리' 버튼) ② 크게 빗나갈수록 훨씬 크게 벌줌(0.1 빗나가면 0.01, 0.5면 0.25: 5배 빗나가면 25배). 실제 모델은 칸이 수만~수십만 개라도 계산법은 똑같다.">
   <div class="kicker">2.3 <span class="sec">обучение и потери, просто ② · посчитать вручную</span></div>
-  <h2>Проверяем вручную: потери для 4 клеток</h2>
+  <h2>채점을 손으로: 숫자 4개짜리 Loss(손실) 계산</h2>
   <div class="row">
     <div class="col w2" style="gap:8px"><div class="fig"><canvas id="msC" width="660" height="300"></canvas></div>
       <div class="msg4" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 14px;font-size:13px"><label style="display:flex;flex-direction:column;gap:2px;color:var(--muted)">Прогноз клетки 1<input type="range" id="ms0" min="-1.5" max="1.5" step="0.1" style="width:100%"></label><label style="display:flex;flex-direction:column;gap:2px;color:var(--muted)">Прогноз клетки 2<input type="range" id="ms1" min="-1.5" max="1.5" step="0.1" style="width:100%"></label><label style="display:flex;flex-direction:column;gap:2px;color:var(--muted)">Прогноз клетки 3<input type="range" id="ms2" min="-1.5" max="1.5" step="0.1" style="width:100%"></label><label style="display:flex;flex-direction:column;gap:2px;color:var(--muted)">Прогноз клетки 4<input type="range" id="ms3" min="-1.5" max="1.5" step="0.1" style="width:100%"></label></div>
@@ -457,7 +458,7 @@ img.flip{transform:scaleX(-1)}
 
 <section class="slide" data-title="고르기(분류) vs 맞히기(회귀)" data-sec="2.3 · 용어 풀기" data-mod="pickguess" data-terms="ce,reg,mse" data-note="분류 = 객관식. LLM은 다음 단어를 어휘 수만 개 중에서 고른다. 벌점 = −log(정답에 준 확률): 90%면 0.11, 50%면 0.69, 10%면 2.30. 정답을 확신할수록 0에 가까움. 회귀 = 숫자 맞히기(몸무게 맞히기). 디노이저는 칸마다 잡음 값(예: +0.6)을 맞힌다. 잡음 값은 −2.137…처럼 끝없이 많은 숫자라 보기를 만들 수 없음 → 얼마나 빗나갔나(차이²)로 채점. 옛 PixelCNN은 픽셀 색을 256가지 중에서 고르는 객관식으로 풀었다.">
   <div class="kicker">2.3 <span class="sec">обучение и потери, просто ③ · это не классификация</span></div>
-  <h2>LLM — «выбрать», шумоподавитель — «угадать»</h2>
+  <h2>LLM은 "고르기", Denoiser(디노이저)는 "맞히기"</h2>
   <div class="row">
     <div class="col w2" style="gap:8px"><div class="fig"><canvas id="pkC" width="660" height="310"></canvas></div>
       <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 18px;font-size:13.5px"><label style="display:flex;flex-direction:column;gap:2px;color:var(--muted)"><span>Вероятность, данная правильному слову <b class="val" id="pgPV"></b></span><input type="range" id="pgP" min="1" max="99" value="50" style="width:100%"></label><label style="display:flex;flex-direction:column;gap:2px;color:var(--muted)"><span>Прогноз шума для этой клетки <b class="val" id="pgGV"></b></span><input type="range" id="pgG" min="-1.5" max="1.5" step="0.1" value="0" style="width:100%"></label></div></div>
@@ -589,7 +590,7 @@ img.flip{transform:scaleX(-1)}
 
 <section class="slide" data-title="결과를 잰 거리 vs 학습용 손실" data-sec="2.3.3 · 용어 풀기" data-mod="lossvs" data-terms="loss,mse,errac" data-note="앞 장 아래 그래프는 손실함수가 아님. ① 학습용 손실: 학습하는 동안, 가로축은 학습 반복, 칸마다 (예측 잡음 − 섞은 잡음)²의 평균, 모델을 고치는 데 씀. ② 결과를 잰 거리: 영상을 만든 뒤, 가로축은 프레임, 공이 원래 길에서 벗어난 픽셀, 품질을 평가하는 데 씀. 연결: 학습이 끝나도 한 프레임마다 작은 오차가 남는데, 한 프레임씩 이어 만들면 그 작은 오차가 쌓여 커짐(오차 누적). 그래서 손실이 작아도 결과가 나쁠 수 있고, 현대 영상 모델은 전체를 함께 다듬는다. 슬라이더 = 한 프레임에 남는 오차. 수치는 설명용.">
   <div class="kicker">2.3.3 <span class="sec">термины · чтение графика</span></div>
-  <h2>График из предыдущего раздела — не функция потерь: линейка для результата и потери при обучении</h2>
+  <h2>결과를 잰 자 vs Loss function(학습용 손실)</h2>
   <div class="fig" style="flex:none"><canvas id="lvC" width="1150" height="250"></canvas></div>
   <div class="ctrl" style="margin-top:6px"><label>Ошибка, оставшаяся в одном кадре</label><input type="range" id="lvE" min="1" max="8" value="3"><span class="val" id="lvEV"></span><span class="small" id="lvMsg"></span></div>
   <table class="tb" style="font-size:14px;margin-top:6px"><thead><tr><th></th><th>Когда меряем</th><th>По горизонтали</th><th>С чем сравниваем</th><th>вычисление</th><th>Для чего</th></tr></thead><tbody>
@@ -641,7 +642,7 @@ img.flip{transform:scaleX(-1)}
 
 <section class="slide" data-title="산술 강도: 작업의 성질" data-sec="2.4.1" data-mod="aifac" data-terms="ai,opsbyte,mbound,cbound" data-note="왜 산술 강도가 필요한가: ops:byte는 공장(GPU)의 성질, 산술 강도는 작업의 성질. 산술 강도 = 이 작업이 자재(데이터) 1바이트를 받을 때마다 계산을 몇 번 하나. ops:byte = 이 공장이 1바이트 들어오는 동안 몇 번 계산할 수 있나(H100 295). 비교만으로 측정 없이 고칠 곳을 앎: 작업 < 공장이면 기계가 자재를 기다림(메모리 병목) → 메모리 이동 줄이기. 작업 > Если на фабрике растёт груда заготовок (узкое место вычислений) → уменьшаем вычисления или ставим быстрые машины. Горизонтальная ось следующего графика — это значение. Пресеты: декодирование матричное умножение 1, внимание 62 (по учебнику), префилл матричное умножение около 1 365 (иллюстрация).">
   <div class="kicker">2.4.1 <span class="sec">термины · арифметическая интенсивность</span></div>
-  <h2>Арифметическая интенсивность: сколько работы на байт материала</h2>
+  <h2>Arithmetic intensity(산술 강도): 자재 1바이트에 일을 몇 번 하나</h2>
   <div class="row">
     <div class="col" style="gap:10px">
       <div class="card" style="padding:10px 16px"><h4 class="i">Два числа, два хозяина</h4><p class="small"><b class="a">ops:byte</b> — свойство <b>фабрики (GPU)</b>: сколько операций успевает машина за время прихода 1 байта материала (у H100 — 295).<br><b class="g">Арифметическая интенсивность</b> — свойство <b>задачи</b>: сколько операций реально делается на каждый байт материала, который задача получает.</p></div>
@@ -659,7 +660,7 @@ img.flip{transform:scaleX(-1)}
 
 <section class="slide" data-title="그림 2.12 · 2.13 루프라인" data-sec="2.4.1 · 그림 2.12–2.13" data-mod="roof" data-terms="ai,roofline" data-note="그림 2.12: intensity = work / memory_traffic. 그림 2.13 루프라인: 대각선 = 대역폭 한도, 수평선 = 성능 한도. 산술 강도 < ops:byte면 메모리 병목. GPU 10종 비교. 주의: ① 사양표 값은 최대치라 실제로는 계산 50–70%, 대역폭 80–90% 정도가 흔함 → 현실 보정 버튼(계산 60%·대역폭 80% 가정). ② GeForce는 FP32 누산 텐서 속도가 FP16 누산의 절반(엔비디아 백서): 5090 209.5, 5080 112.6, 5070 61.7, 5060 Ti 47.4(백서 비율로 산출). 그래서 옛 Quadro RTX 5000(89.2)이 이 조건에선 5060 Ti보다 수치가 높음. 5060 Ti의 이점은 BF16·FP8·FP4와 최신 커널. ③ AMD·Intel은 제조사 밀집 행렬값(RX 9070 XT는 R9700 데이터시트 기준 어림, Intel은 INT8 TOPS의 절반). ④ 이 그래프는 모델이 VRAM에 다 들어갈 때 이야기 → 다음 장.">
   <div class="kicker">2.4.1 <span class="sec">рис. 2.12 · рис. 2.13</span></div>
-  <h2>Если положить арифметическую интенсивность на график-крышу</h2>
+  <h2>Arithmetic intensity(산술 강도)를 Roofline(지붕 그래프)에 올려 보면</h2>
   <div class="row">
     <div class="col w2">
       <div class="fig" style="padding:8px 12px;flex:none"><span class="fignum">Рис. 2.12</span><div style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:24px;text-align:center;margin:20px 0 4px"><span class="g">intensity</span> = <span class="m">work</span> / <span class="a">memory_traffic</span></div><div class="figcap" style="text-align:center"><b>Рис. 2.12</b> Формула арифметической интенсивности. Перерисовано по рисунку учебника</div></div>
@@ -680,7 +681,7 @@ img.flip{transform:scaleX(-1)}
 
 <section class="slide" data-title="현실 점검: VRAM에 들어가는가" data-sec="2.4.1 · 현실 점검" data-mod="reality" data-terms="vram,offload,pcie" data-note="루프라인은 모델이 VRAM에 다 들어갈 때의 이야기. 넘치면 넘친 가중치를 순전파마다 PCIe로 옮겨야 하고, PCIe는 VRAM 대역폭보다 수십 배 느려 실제 통로가 무너짐. 가정: 작업 메모리(활성값·KV 캐시) = 모델 무게의 20%, PCIe 이론값(실측은 더 낮음), 텍스트 인코더 등 다른 부품은 따로. 모델 무게 = 파라미터 × 바이트(FP16 2, FP8 1, 4비트 약 0.56). 우리 서버: 구형 Xeon 보드는 PCIe 3.0 → 5060 Ti(x8)는 7.9 GB/s, Quadro(x16)는 15.8 GB/s. 예: Wan 2.1 14B FP16(28GB)을 16GB 카드에 → 순전파마다 10GB 이상을 PCIe로. 계산 시간은 따로 더해짐 → 이 숫자는 최소치. 소프트웨어: CUDA가 가장 성숙, AMD는 ROCm, Intel은 oneAPI·IPEX 경로라 주요 도구 지원을 먼저 확인.">
   <div class="kicker">2.4.1 <span class="sec">проверка реальности · объём памяти и PCIe</span></div>
-  <h2>Линия потолка — история о том, что модель целиком влезла в VRAM</h2>
+  <h2>Roofline(한도선)은 모델이 VRAM에 다 들어갈 때의 이야기</h2>
   <div class="row">
     <div class="col" style="gap:10px">
       <div class="ctrl" style="margin:0"><label>GPU</label><select class="gsel" id="reG" aria-label="Выбор GPU"><optgroup label="책 기준"><option value="h100">H100 SXM (учебник)</option></optgroup><optgroup label="우리 서버"><option value="q" selected>Quadro RTX 5000 16GB</option><option value="n">RTX 5060 Ti 16GB</option></optgroup><optgroup label="GeForce 50"><option value="n70">RTX 5070 12GB</option><option value="n80">RTX 5080 16GB</option><option value="n90">RTX 5090 32GB</option></optgroup><optgroup label="AMD"><option value="a70">RX 9070 XT 16GB</option><option value="a97">Radeon AI PRO R9700 32GB</option></optgroup><optgroup label="Intel Arc"><option value="b58">Arc B580 12GB</option><option value="b60">Arc Pro B60 24GB</option></optgroup></select></div>
@@ -699,7 +700,7 @@ img.flip{transform:scaleX(-1)}
 
 <section class="slide" data-title="2.4.2 프리필과 디코드" data-sec="2.4.2" data-mod="pd" data-terms="prefill,decode,ttft,tps" data-note="LLM이 답하는 두 단계. 프리필: 질문 전체를 한꺼번에 읽어 작업 일지(KV 캐시)를 만들고 첫 토큰을 냄 → 설계도 한 번에 큰 계산 → 계산 병목, 사용자가 느끼는 '첫 글자까지 대기(TTFT)'. 디코드: 답을 한 토큰씩, 토큰마다 설계도 전체를 다시 들여오지만 계산은 조금 → 메모리 병목, '글자가 흘러나오는 속도(TPS)'. 둘 다 가장 비싼 연산은 어텐션. 예제 조건 d=128, N=4096.">
   <div class="kicker">2.4.2 <span class="sec">LLM Inference Bottlenecks</span></div>
-  <h2>Префилл — сразу весь вопрос (вычисления), декодирование — ответ по одному слову (память)</h2>
+  <h2>Prefill(프리필)은 한꺼번에 · 계산, Decode(디코드)는 하나씩 · 메모리</h2>
   <div class="fig" style="flex:none"><canvas id="pdC" width="1150" height="226"></canvas></div>
   <div class="ctrl" style="margin-top:6px"><button class="bt primary" id="pdPlay">▶ Обработать один вопрос</button></div>
   <div class="row" style="flex:none;margin-top:8px;gap:14px">
@@ -711,7 +712,7 @@ img.flip{transform:scaleX(-1)}
 
 <section class="slide" data-title="어텐션이란? 왜 등장했나" data-sec="2.4.2 · 용어 풀기" data-mod="attn" data-terms="attn,rnn,qkv,quad" data-note="어텐션의 역할: 각 단어가 앞 단어들을 둘러보고, 지금 자기에게 중요한 단어의 정보를 끌어와 뜻을 정함. 예: '그것은'이 누구? → '고양이가'에 가장 큰 관심. 등장 배경: 예전 RNN은 앞에서부터 한 단어씩 전달(전달 게임) → 멀리 떨어진 정보가 흐려지고, 순서대로라 한꺼번에 계산 불가. 2017년 트랜스포머('Attention Is All You Need')가 모든 단어가 서로 직접 보게 함. 공장 비유: 회의 — 질문표(Q)를 들고 다른 담당자의 이름표(K)와 맞춰 보고(점수표 S), 관심 비율(softmax → P)대로 내용물(V)을 모아 옴. 대가: N명이 모두와 대화 → N×N, 길이의 제곱. 비율 숫자는 설명용. 캔버스의 단어를 누르면 바꿔 볼 수 있음.">
   <div class="kicker">2.4.2 <span class="sec">термины · Attention</span></div>
-  <h2>Внимание: для каждого слова — «кому и насколько смотреть»</h2>
+  <h2>Attention(어텐션): 단어마다 "누구를 얼마나 볼까"</h2>
   <div class="row">
     <div class="col" style="gap:10px">
       <div class="card" style="padding:10px 16px"><h4 class="a">Что делает</h4><p class="small">Каждое слово смотрит на предыдущие и тянет нужную информацию, чтобы определить смысл. Кто «она»? → больше всего смотрит на <b>«кошка»</b></p></div>
@@ -727,7 +728,7 @@ img.flip{transform:scaleX(-1)}
 
 <section class="slide" data-title="그림 2.14 표준 어텐션" data-sec="2.4.2 · 그림 2.14" data-mod="alg" data-terms="hbm,qkv,softmax" data-note="그림 2.14(Dao 외 2022): 세 줄 모두 HBM에서 읽기 → 계산 → HBM에 쓰기. 행렬 크기: Q·K·V·O는 N×d(4096×128), S·P는 N×N(4096×4096). FP16 값 하나 2바이트, 4096×4096 행렬 ≈ 32 MiB(RAW 사진 한 장).">
   <div class="kicker">2.4.2 <span class="sec">Рисунок 2.14</span></div>
-  <h2>Стандартное внимание: достать из склада, посчитать, положить обратно × 3</h2>
+  <h2>Standard attention(표준 어텐션): 창고에서 꺼내고, 계산하고, 다시 넣고 × 3</h2>
   <div class="row">
     <div class="col">
       <div class="fig"><span class="fignum">Рисунок 2.14</span>
@@ -798,7 +799,7 @@ img.flip{transform:scaleX(-1)}
 
 <section class="slide" data-title="2.4.3 이미지 생성 병목" data-sec="2.4.3" data-mod="imgb" data-terms="cbound,iterative,prefill" data-note="이미지·영상 모델은 프런티어 LLM의 약 1/10 파라미터지만 어텐션은 똑같이 비쌈. 반복 디노이징, 잠재 공간 전체를 한 번에 = 프리필과 같은 모양 → 계산 병목. 구체 기법은 책 6.5·6.6절. 오른쪽: 연산 ×2 vs 대역폭 ×2.">
   <div class="kicker">2.4.3 <span class="sec">Image Generation Inference Bottlenecks</span></div>
-  <h2>Фабрика изображений похожа на предзаполнение → узкое место вычислений</h2>
+  <h2>그림 공장은 Prefill(프리필)을 닮았다 → Compute-bound(계산 병목)</h2>
   <div class="row">
     <div class="col">
       <div class="card"><ul class="b"><li>Модели изображений и видео сравнительно невелики: <b>примерно в 10 раз меньше</b> параметров, чем у крупнейших современных LLM <span class="chip book">книга</span></li><li>Но внимание всё равно требует много вычислений</li><li>Не авторегрессия, а <b>повторное шумоподавление</b>: на каждом шаге вся картинка (тысячи фрагментов) обрабатывается сразу = та же форма, что у <b>предзаполнения</b>, где читается весь вопрос целиком</li><li>Поэтому <b class="g">узкое место вычислений</b>. Конкретные оптимизации — в книге, разделы 6.5 и 6.6 <span class="chip book">книга</span></li></ul></div>
@@ -811,7 +812,7 @@ img.flip{transform:scaleX(-1)}
 <!-- ================= 본편: 2.5 ================= -->
 <section class="slide" id="p25" data-title="2.5 왜 어텐션인가" data-sec="2.5" data-terms="quad,kv,impl,algo" data-note="박사 질문: 가장 비싼 공정을 어떻게 줄일까? 어텐션은 길이의 제곱(디코드에선 KV 캐시로 선형). 각 토큰이 모든 앞 토큰에 기대므로 작은 오차가 빠르게 쌓여 예민함. 두 전략: 구현 개선(손실 없음, 제곱에 묶임) vs 새 알고리즘(더 나은 복잡도, 품질을 조금 내줌).">
   <div class="kicker">2.5 <span class="sec">Optimizing Attention</span></div>
-  <h2>Самая дорогая и капризная операция — внимание</h2>
+  <h2>가장 비싸고 예민한 공정, Attention(어텐션)</h2>
   <div class="row">
     <div class="card col"><h4 class="r">Почему дорогое и капризное <span class="chip book">книга</span></h4><ul class="b"><li>Растёт как <b>квадрат</b> длины входа</li><li>При декодировании благодаря KV-кэшу рост <b>линейный</b> (пропорционален длине), но и это дорого при большой длине</li><li>Каждый токен опирается на <b>все</b> предыдущие, поэтому небольшие ошибки быстро накапливаются</li><li>Стандартная реализация сохраняет S·P и тут же снова читает их (рисунок 2.14)</li></ul></div>
     <div class="col">
@@ -840,7 +841,7 @@ img.flip{transform:scaleX(-1)}
 
 <section class="slide" data-title="PagedAttention" data-sec="2.5" data-mod="paged" data-terms="page,frag" data-note="KV 캐시는 빨리 커져 GPU 메모리를 채우고 읽는 시간도 깁. PagedAttention은 KV 캐시를 블록(페이지)으로 나누고 조회표로 접근 → 조각난 메모리에도 저장. 창고 비유: 손님마다 선반 한 줄을 통째로 예약하지 않고 빈칸 아무 데나.">
   <div class="kicker">2.5 <span class="sec">Улучшение реализации ② PagedAttention</span></div>
-  <h2>Свободные места на складе где угодно, положение — в таблице соответствий</h2>
+  <h2>창고 빈자리 아무 데나, 위치는 조회표에</h2>
   <div class="row">
     <div class="col">
       <div class="card"><ul class="b"><li>KV-кэш быстро растёт и заполняет память GPU, и на его чтение уходит время <span class="chip book">книга</span></li><li>KV-кэш делят на <b>блоки (страницы)</b> и находят по <b>таблице соответствий</b></li><li>Вместо одного непрерывного большого блока память может быть <b>фрагментирована</b> <span class="chip book">книга</span></li></ul></div>
@@ -922,7 +923,7 @@ img.flip{transform:scaleX(-1)}
 
 <section class="slide appx" id="aR" data-title="복습 상세 · KV 캐시" data-sec="부록 · 복습 2.2" data-mod="kv" data-terms="kv,prefill,decode" data-note="KV 캐시가 있으면 새 토큰은 앞 토큰들의 K·V를 다시 계산하지 않음. 대신 메모리를 차지. 2.5의 PagedAttention이 바로 이 캐시를 다룸.">
   <div class="kicker">Приложение · повторение 2.2 <span class="sec">Внимание · KV-кэш</span></div>
-  <h2>KV-кэш: экономим вычисления, тратим память</h2>
+  <h2>KV cache(KV 캐시): 계산을 아끼고 메모리를 쓴다</h2>
   <div class="row">
     <div class="col">
       <div class="card"><ul class="b"><li>Запрос, ключ и значение (Q·K·V) считают связи с предыдущими токенами, причинная маска закрывает будущие</li><li>Если сохранить K и V предыдущих токенов, их не нужно пересчитывать = <b class="g">KV-кэш</b></li><li>Кэш занимает память GPU и растёт с числом одновременных запросов и длиной контекста</li></ul></div>
@@ -962,7 +963,7 @@ img.flip{transform:scaleX(-1)}
 
 <section class="slide appx" id="aLatent" data-title="2.3 상세 · 잠재 공간 계산" data-sec="부록 · 2.3" data-mod="latent" data-terms="latent,pixel" data-note="해상도별 픽셀 수와 잠재 값 수. 가로·세로 8배 축소 가정.">
   <div class="kicker">Приложение · 2.3 <span class="sec">Латентное пространство</span></div>
-  <h2>Пиксели против латентных значений по разрешениям</h2>
+  <h2>해상도별 픽셀 vs Latent(잠재 값)</h2>
   <div class="row">
     <div class="col">
       <div class="card"><ul class="b"><li>HD 1024×1024 = более 1 миллиона пикселей <span class="chip book">книга</span></li><li>Латентное пространство 128×128 ≈ 1% значений <span class="chip book">книга</span></li><li>Точнее: 16 384 ÷ 1 048 576 ≈ 1,56%</li></ul></div>
@@ -976,7 +977,7 @@ img.flip{transform:scaleX(-1)}
 
 <section class="slide appx" id="aPatch" data-title="2.3 상세 · 패치" data-sec="부록 · 2.3.1" data-mod="patch" data-terms="patch,dit" data-note="패치 크기에 따라 어텐션이 다룰 조각 수가 달라짐. 조각 쌍은 제곱으로 늘어남(설명용 계산).">
   <div class="kicker">Приложение · 2.3.1 <span class="sec">Патчи в диффузионном трансформере</span></div>
-  <h2>Чем меньше патч, тем больше фрагментов и тяжелее внимание</h2>
+  <h2>Patch(패치)가 작을수록 조각은 많고, Attention(어텐션)은 무겁다</h2>
   <div class="row">
     <div class="col">
       <div class="card"><ul class="b"><li>Обучение: изображение встраивается в латентное пространство из перекрывающихся патчей 2×2 или 4×4 пикселя <span class="chip book">книга</span></li><li>Инференс: в обратном направлении, из латентного пространства в пиксели</li></ul></div>
@@ -990,7 +991,7 @@ img.flip{transform:scaleX(-1)}
 
 <section class="slide appx" id="aLLM" data-title="2.3 상세 · 확산 vs LLM" data-sec="부록 · 2.3.1" data-terms="autoreg" data-note="토큰화할 수 있으면 LLM으로 모델링 가능. LLM은 텍스트 이해 내장, 가변 길이, 토큰당 순전파 한 번(이미지 모델은 최대 100번). HunyuanImage-3.0.">
   <div class="kicker">Приложение · 2.3.1 <span class="sec">Новые направления исследований</span></div>
-  <h2>Диффузионный трансформер + структура LLM</h2>
+  <h2>Diffusion Transformer(확산 트랜스포머) + LLM 구조</h2>
   <div class="row">
     <div class="col"><table class="tb"><thead><tr><th></th><th>Диффузионная модель</th><th>LLM</th></tr></thead><tbody>
       <tr><td>Размер выхода</td><td>Фиксированный</td><td>Переменной длины (авторегрессия)</td></tr>
@@ -1020,7 +1021,7 @@ img.flip{transform:scaleX(-1)}
 
 <section class="slide appx" id="aAI" data-title="2.4 상세 · 그림 2.12 계산" data-sec="부록 · 2.4.1 · 그림 2.12" data-mod="ai12" data-terms="ai,opsbyte" data-note="ops:byte는 GPU의 초당 비율, 산술 강도는 함수·알고리즘 한 번 실행의 비율. 연산 강도라고도 함.">
   <div class="kicker">Приложение · 2.4.1 <span class="sec">Рисунок 2.12</span></div>
-  <h2>ops:byte против арифметической интенсивности</h2>
+  <h2>ops:byte 비율 vs Arithmetic intensity(산술 강도)</h2>
   <div class="row">
     <div class="col"><table class="tb"><thead><tr><th></th><th>ops:byte-отношение</th><th>Арифметическая интенсивность</th></tr></thead><tbody>
       <tr><td>Чьё это свойство?</td><td>GPU (железо)</td><td>Алгоритм (работа)</td></tr>
@@ -1924,7 +1925,7 @@ var h=/^#s(\d+)$/.exec(location.hash);cur=h?+h[1]-1:0;fit();requestAnimationFram
 <script type="application/json" id="page-meta">{"title": "Найди узкое место — доклад", "number": "03", "series": "Найди узкое место — доклад", "date": "2026-11-24", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/bottleneck", "lab:concept/llm", "lab:concept/decode", "lab:method/denoising-model", "lab:concept/loss"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/inference_engineering_study_week_02_textbook_ch02_p3_to_end_slide/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "Ан С. (2026). Презентация «Найди узкое место». «Найди узкое место», v1.1.", "title_ko": "병목을 찾아라 발표", "series_ko": "병목을 찾아라 발표", "suggestedCitation_ko": "안상선 (2026). 병목을 찾아라 발표. 병목을 찾아라 발표, v1.1.", "language": ["ru"], "translationOf": "index.html"}</script>
 <!-- /lab-kg:body -->
 <!-- lab-kg:script -->
-<script src="kg/kgx.ru.js?v=20261213"></script>
+<script src="kg/kgx.js?v=20261213"></script>
 <!-- /lab-kg:script -->
 </body>
 </html>
